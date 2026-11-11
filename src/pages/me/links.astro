@@ -1,0 +1,35 @@
+---
+import ContentWrapper from "@/components/ContentWrapper.astro";
+import Breadcrumbs from "@/components/molecules/Breadcrumbs.astro";
+import { LINK_GROUPS } from "@/data/links";
+import Layout from "@/layouts/Layout.astro";
+
+const BREADCRUMBS = [
+	{ title: "Home", url: "/" },
+	{ title: "Me", url: "/me" },
+	{ title: "Links" },
+];
+---
+<Layout title="Links" description="Websites I keep coming back to.">
+    <ContentWrapper>
+        <main class="my-16 sm:my-20" id="main-content">
+            <Breadcrumbs items={BREADCRUMBS} />
+            <h1>Links</h1>
+            <p class="text-muted mb-12">Websites I keep coming back to.</p>
+
+            {LINK_GROUPS.map((group) => (
+                <section class="mb-10">
+                    <h2 class="mb-4">{group.name}</h2>
+                    <ul class="space-y-2">
+                        {group.links.map((link) => (
+                            <li>
+                                <a href={link.url} target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline underline-offset-4 decoration-1">{link.title} <span class="text-muted font-normal text-xs">↗</span></a>
+                                {link.note && <span class="text-muted text-sm"> — {link.note}</span>}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </main>
+    </ContentWrapper>
+</Layout>
