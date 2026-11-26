@@ -4,11 +4,11 @@ import ContentWrapper from "@/components/ContentWrapper.astro";
 import Breadcrumbs from "@/components/molecules/Breadcrumbs.astro";
 import PostList from "@/components/PostList.astro";
 import Layout from "@/layouts/Layout.astro";
-import { filterAndSortProjects } from "@/lib/projects";
+import { filterAndSortPublished } from "@/lib/projects";
 
 const allProjects = await getCollection("projects");
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const nonDraftProjects = filterAndSortProjects(allProjects);
+const nonDraftProjects = filterAndSortPublished(allProjects);
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
 const BREADCRUMBS = [

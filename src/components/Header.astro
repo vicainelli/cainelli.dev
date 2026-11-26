@@ -4,30 +4,36 @@ import { Mailbox, Moon, Sun } from "@lucide/astro";
 import ContentWrapper from "@/components/ContentWrapper.astro";
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const isHomePage: boolean = Astro.url.pathname === "/";
+const path = Astro.url.pathname;
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const isHomePage = path === "/";
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const NAV = [
+	{ title: "Notes", url: "/notes" },
+	{ title: "Work", url: "/work" },
+	{ title: "Me", url: "/me" },
+];
 ---
 
-<header>
+<header class="font-mono">
   <ContentWrapper>
-    <div class="flex justify-between items-center my-2">
-      <div>
-        {!isHomePage && (
-          <a href="/">
-            <span class="text-xl font-bold">Vini 👋</span>
-          </a>
-        )}
-        {isHomePage && (
-          <span class="text-xl font-bold">Vini 👋</span>
-        )}
-      </div>
-      <div class="flex items-center gap-3">
+    <div class="flex justify-between items-center my-2 gap-4">
+      {isHomePage ? (
+        <span class="text-xl font-bold">Vini 👋</span>
+      ) : (
+        <a href="/" class="text-xl font-bold">Vini 👋</a>
+      )}
+      <nav class="flex items-center gap-4 text-sm">
+          {NAV.map((item) => (
+            <a href={item.url} aria-current={path.startsWith(item.url) ? "page" : undefined} class="hover:underline underline-offset-4 aria-[current=page]:underline">{item.title}</a>
+          ))}
           <button class="theme-switcher" data-theme-switcher type="button">
             <span class="sr-only">Toggle color mode</span>
             <Sun data-theme-icon="light" size={16} aria-hidden="true" />
             <Moon data-theme-icon="dark" size={16} aria-hidden="true" />
           </button>
-          <a class="flex gap-3 items-center" href="/contact"><span>Let's talk</span> <Mailbox /></a>
-      </div>
+          <a class="flex gap-2 items-center" href="/contact" aria-label="Let's talk"><span class="hidden sm:inline">Let's talk</span> <Mailbox size={18} aria-hidden="true" /></a>
+      </nav>
     </div>
   </ContentWrapper>
 </header>

@@ -6,23 +6,16 @@ import Breadcrumbs from "@/components/molecules/Breadcrumbs.astro";
 import { CONCERTS } from "@/data/concerts";
 // biome-ignore lint/correctness/noUnusedImports: used in template
 import Layout from "@/layouts/Layout.astro";
-import { filterAndSortProjects } from "@/lib/projects";
+import { getNotes } from "@/lib/notes";
+import { filterAndSortPublished } from "@/lib/projects";
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
 const BREADCRUMBS = [{ title: "Home", url: "/" }, { title: "Me" }];
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const tilPosts = (await getCollection("til"))
-	.filter((p) => !p.data.draft)
-	.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-
+const notes = await getNotes();
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const projectPosts = filterAndSortProjects(await getCollection("projects"));
-
-// biome-ignore lint/correctness/noUnusedVariables: used in template
-const bipPosts = (await getCollection("buildingInPublic"))
-	.filter((p) => !p.data.draft)
-	.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const projectPosts = filterAndSortPublished(await getCollection("projects"));
 
 const attendedConcerts = CONCERTS.filter((c) => c.attends.length > 0);
 const allAttends = attendedConcerts.flatMap((c) =>
@@ -50,13 +43,8 @@ const totalShows = allAttends.length;
 
                 <div class="space-y-6">
                     <div>
-                        <a href="/me/building-in-public" class="font-semibold hover:underline underline-offset-4 decoration-1">Building in Public</a>
-                        <p class="text-muted text-sm mt-1">What I'm building, what's working, and what I'm learning.</p>
-                        {bipPosts.length > 0 && (
-                            <p class="text-sm mt-2">
-                                Latest: <a href={`/me/building-in-public/${bipPosts[0].id}`} class="border-b border-solid border-[var(--app-link-border)]">{bipPosts[0].data.title}</a>
-                            </p>
-                        )}
+                        <a href="/notes" class="font-semibold hover:underline underline-offset-4 decoration-1">Notes</a>
+                        <p class="text-muted text-sm mt-1">Essays, evolving notes, and TILs. {notes.length} so far.</p>
                     </div>
 
                     <div>
@@ -65,16 +53,6 @@ const totalShows = allAttends.length;
                         {projectPosts.length > 0 && (
                             <p class="text-sm mt-2">
                                 Latest: <a href={`/me/projects/${projectPosts[0].id}`} class="border-b border-solid border-[var(--app-link-border)]">{projectPosts[0].data.title}</a>
-                            </p>
-                        )}
-                    </div>
-
-                    <div>
-                        <a href="/me/til" class="font-semibold hover:underline underline-offset-4 decoration-1">TIL</a>
-                        <p class="text-muted text-sm mt-1">Short notes on things I learned. {tilPosts.length} {tilPosts.length === 1 ? "post" : "posts"} so far.</p>
-                        {tilPosts.length > 0 && (
-                            <p class="text-sm mt-2">
-                                Latest: <a href={`/me/til/${tilPosts[0].id}`} class="border-b border-solid border-[var(--app-link-border)]">{tilPosts[0].data.title}</a>
                             </p>
                         )}
                     </div>

@@ -1,9 +1,13 @@
 ---
+import { Leaf, Sprout, TreePine } from "@lucide/astro";
+
 interface Post {
 	id: string;
 	data: {
 		title: string;
 		pubDate: Date;
+		type?: string;
+		stage?: "seedling" | "budding" | "evergreen";
 	};
 }
 
@@ -15,29 +19,36 @@ interface Props {
 
 const {
 	posts,
-	basePath = "/me/writing",
+	basePath = "/notes",
 	emptyMessage = "No posts found yet.",
 } = Astro.props;
+
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const STAGE_ICON = { seedling: Sprout, budding: Leaf, evergreen: TreePine };
 ---
 
 {posts.length === 0 ? (
 	<p>{emptyMessage}</p>
 ) : (
-	<ul>
-		{posts.map((post) => (
-			<li>
-				<a
-					class="hover:shadow group transition-all block p-4 -mx-4 my-2 rounded-md"
-					href={`${basePath}/${post.id}`}
-				>
-					<div class="flex justify-between items-center">
-						<div class=" transition-colors ease-out">{post.data.title}</div>
-						<div>
-							<small>{new Date(post.data.pubDate).toLocaleDateString("en-GB")}</small>
-						</div>
-					</div>
-				</a>
-			</li>
-		))}
+	<ul class="divide-y">
+		{posts.map((post) => {
+			const StageIcon = post.data.stage && STAGE_ICON[post.data.stage];
+			return (
+				<li>
+					<a class="group flex items-baseline gap-4 py-3" href={`${basePath}/${post.id}`}>
+						<span class="flex-1 group-hover:underline underline-offset-4 decoration-1">
+							{post.data.title}
+							{StageIcon && (
+								<StageIcon size={14} class="inline ml-1 text-muted" aria-label={post.data.stage} role="img" />
+							)}
+						</span>
+						{post.data.type && <span class="meta">{post.data.type}</span>}
+						<time class="meta tabular-nums" datetime={post.data.pubDate.toISOString()}>
+							{post.data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+						</time>
+					</a>
+				</li>
+			);
+		})}
 	</ul>
 )}

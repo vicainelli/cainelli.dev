@@ -1,0 +1,32 @@
+---
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import ContentWrapper from "@/components/ContentWrapper.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import Breadcrumbs from "@/components/molecules/Breadcrumbs.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import PostList from "@/components/PostList.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import Layout from "@/layouts/Layout.astro";
+import { getNotes, topicSlug } from "@/lib/notes";
+
+export async function getStaticPaths() {
+	const notes = await getNotes();
+	const tags = [...new Set(notes.flatMap((n) => n.data.tags ?? []))];
+	return tags.map((tag) => ({
+		params: { topic: topicSlug(tag) },
+		props: { tag, notes: notes.filter((n) => n.data.tags?.includes(tag)) },
+	}));
+}
+
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const { tag, notes } = Astro.props;
+---
+<Layout title={`#${tag} - Notes - Vinicius Cainelli`} description={`Notes about ${tag}.`}>
+    <ContentWrapper>
+        <main class="my-20">
+            <Breadcrumbs items={[{ title: "Notes", url: "/notes" }, { title: `#${tag}` }]} />
+            <h1>#{tag}</h1>
+            <PostList posts={notes} />
+        </main>
+    </ContentWrapper>
+</Layout>

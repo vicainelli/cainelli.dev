@@ -52,17 +52,18 @@ This is a personal website built with [Astro](https://astro.build/), using TypeS
 
 ## Project-Specific Patterns
 
-- **Content-Driven Routing**: Dynamic routes (e.g., `/me/til/[slug]`) are powered by Astro's file-based routing and content config (`src/content.config.ts`).
+- **Content-Driven Routing**: Dynamic routes (e.g., `/notes/[id]`, `/topics/[topic]`) are powered by Astro's file-based routing and content config (`src/content.config.ts`).
 - **Data Import**: Data files in `src/data/` are imported directly into pages/components for rendering lists, cards, etc.
 - **Component Usage**: Prefer using components from `src/components/` for UI consistency. Example: `ArtistCard.astro` for concert listings.
 - **No client-side JS by default**: Astro renders static HTML unless explicitly using client directives.
-- **TIL Length Constraint**: TIL (Today I Learned) posts in `src/content/til/` must not exceed 800 characters. Keep them concise and focused.
+- **Notes**: Essays, notes and TILs live in one `notes` collection. Frontmatter `type` (essay|note|til) is required; `stage` (seedling|budding|evergreen) is optional, used for essays/notes. `tags` drive `/topics/[topic]`.
+- **TIL Length Constraint**: Notes with `type: til` in `src/content/notes/` must not exceed 800 characters. Keep them concise and focused.
 
 ## Integration Points
 
 - **Tailwind CSS**: Configured via `tailwind.config.cjs` and used in all components/pages.
 - **Biome**: For linting and formatting, see `biome.json`.
-- **Markdown/MDX**: Content in `src/content/til/` is rendered via Astro's MDX support.
+- **Markdown/MDX**: Content in `src/content/notes/` is rendered via Astro's MDX support.
 
 ## Key Files & Directories
 

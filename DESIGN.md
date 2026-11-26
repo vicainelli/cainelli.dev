@@ -34,7 +34,7 @@ typography:
     lineHeight: 1.3
     textTransform: "uppercase"
   body:
-    fontFamily: "IBM Plex Mono, Courier New, Courier, monospace"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
@@ -74,12 +74,12 @@ components:
 
 **Creative North Star: "The Developer's Notebook"**
 
-This is a monospace-first design system for a personal portfolio and writing surface. The aesthetic is honest, technical, and clear — a developer's notebook rendered as a website. IBM Plex Mono carries the entire system, from headings to body text, creating a unified technical character that reads as confident rather than constrained.
+This is a monospace-first design system for a personal portfolio and writing surface. The aesthetic is honest, technical, and clear — a developer's notebook rendered as a website. IBM Plex Mono carries the identity (headings, navigation, metadata, code); IBM Plex Sans, from the same superfamily, carries reading text.
 
 The system rejects decoration for its own sake. Every element earns its place through function or clarity. Spacing is generous, hierarchy is explicit, and the warm stone neutrals (not cold grays, not cream) ground the interface in something approachable. This is not a terminal cosplay — it's a crafted object that happens to speak the language of code.
 
 **Key Characteristics:**
-- Monospace as identity, not limitation
+- Monospace as identity (headings, nav, metadata); Plex Sans for prose
 - Warm stone neutrals over cold grays or saturated backgrounds
 - Borders over shadows for surface separation
 - Explicit typographic hierarchy with uppercase H2s
@@ -115,10 +115,10 @@ The dark theme inverts the warmth: dark-bg (#282c34) is a blue-gray, not pure bl
 
 ## 3. Typography
 
-**Monospace Font:** IBM Plex Mono (with Courier New fallback)
-**Display Font:** VT323 (defined but commented out — not active)
+**Monospace Font:** IBM Plex Mono (with Courier New fallback): headings, nav, footer, metadata (`.meta`), code.
+**Sans Font:** IBM Plex Sans: body and prose.
 
-**Character:** IBM Plex Mono carries the entire system. The monospace choice is deliberate: it signals technical credibility, creates visual consistency across headings and body, and avoids the mixed-font problem. The weight is in the restraint, not in pairing.
+**Character:** Mono signals technical credibility where it is scanned (titles, labels, dates). Long-form reading in all-mono was flat and tiring, so prose moved to Plex Sans. Same superfamily, so the pairing stays coherent.
 
 ### Hierarchy
 - **Heading 1** (semibold, clamp(1.875rem, 5vw, 3rem), line-height 1.2, letter-spacing 0.025em): Page titles. Responsive scale from 30px to 48px. The letter-spacing is positive (not negative) because monospace at large sizes needs room to breathe.
@@ -130,7 +130,7 @@ The dark theme inverts the warmth: dark-bg (#282c34) is a blue-gray, not pure bl
 ### Named Rules
 **The Uppercase-H2 Rule.** Section headings (H2) are always uppercase. This is not optional — it's the system's visual rhythm. If you need a non-uppercase heading, it's an H1 or H3, not an H2.
 
-**The Monospace-Only Rule.** IBM Plex Mono is the only active font. VT323 is defined but commented out. Don't introduce new fonts without removing monospace first — the system's identity is monospace-forward.
+**The Two-Voice Rule.** Mono for identity and metadata, Plex Sans for reading. Don't add a third family.
 
 ## 4. Elevation
 
@@ -184,7 +184,7 @@ The elevation model is simple:
 
 ### Do:
 - **Do** design mobile-first. Touch devices have no hover state. Essential information must always be visible — never hide content behind hover-only interactions.
-- **Do** use IBM Plex Mono for everything. The monospace identity is non-negotiable.
+- **Do** use IBM Plex Mono for headings, nav and metadata, IBM Plex Sans for prose.
 - **Do** make H2 headings uppercase. This is the system's visual rhythm.
 - **Do** use warm-stone-bg (#f5f5f4) as the page background. Never cool gray, never cream.
 - **Do** use borders for surface separation. Cards have 1px borders at rest, not shadows.
@@ -198,7 +198,7 @@ The elevation model is simple:
 - **Don't** use generic AI-generated portfolio patterns: cream/beige backgrounds, gradient text, eyebrow+kicker patterns, identical card grids. If it looks like every AI output of 2025-2026, it's wrong.
 - **Don't** use corporate LinkedIn energy: stock-photo vibes, buzzword-heavy, template layouts, safe-to-the-point-of-bland.
 - **Don't** use over-designed SaaS landing pages: glassmorphism, hero metrics, feature grids, dark-mode-by-default-for-coolness. This is a person, not a product launch.
-- **Don't** introduce new fonts without removing monospace first. The system's identity is monospace-forward.
+- **Don't** add a third font family.
 - **Don't** add ambient shadows to non-interactive surfaces. Shadows are hover feedback, not decoration.
 - **Don't** use border-left or border-right greater than 1px as a colored accent. Side-stripe borders are prohibited.
 - **Don't** use gradient text (background-clip: text with gradient background). Use solid colors.

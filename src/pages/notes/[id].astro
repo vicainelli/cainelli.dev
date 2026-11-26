@@ -1,0 +1,64 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import ExternalLink from "@/components/atoms/ExternalLink.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import ContentWrapper from "@/components/ContentWrapper.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import Breadcrumbs from "@/components/molecules/Breadcrumbs.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import Layout from "@/layouts/Layout.astro";
+import { topicSlug } from "@/lib/notes";
+
+interface Props {
+	post: CollectionEntry<"notes">;
+}
+
+export async function getStaticPaths() {
+	const posts = await getCollection("notes");
+	return posts.map((post) => ({
+		params: { id: post.id },
+		props: { post },
+	}));
+}
+const { post } = Astro.props;
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const { Content } = await render(post);
+
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const BREADCRUMBS = [
+	{ title: "Notes", url: "/notes" },
+	{ title: post.data.title },
+];
+// biome-ignore lint/correctness/noUnusedVariables: used in template
+const META = [
+	post.data.type,
+	post.data.stage,
+	post.data.pubDate.toLocaleDateString("en-GB", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+	}),
+].filter(Boolean);
+---
+<Layout title={`${post.data.title} - Vinicius Cainelli`} description={post.data.description}>
+    <ContentWrapper>
+        <main class="my-20">
+            <Breadcrumbs items={BREADCRUMBS} />
+            <article class="prose-note">
+                <h1>{post.data.title}</h1>
+                <p class="meta -mt-6">{META.join(" · ")}</p>
+
+                <Content components={{ a: ExternalLink }} />
+
+                {post.data.tags && post.data.tags.length > 0 && (
+                    <ul class="flex flex-wrap gap-x-4 mt-8 pt-4 border-t">
+                        {post.data.tags.map((t) => (
+                            <li class="list-none!"><a class="meta block hover:underline underline-offset-4" href={`/topics/${topicSlug(t)}`}>#{t}</a></li>
+                        ))}
+                    </ul>
+                )}
+            </article>
+        </main>
+    </ContentWrapper>
+</Layout>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { filterAndSortProjects } from "./projects";
+import { filterAndSortPublished } from "./projects";
 
-describe("filterAndSortProjects", () => {
+describe("filterAndSortPublished", () => {
 	it("returns only non-draft projects sorted by pubDate descending", () => {
 		const projects = [
 			{
@@ -18,7 +18,7 @@ describe("filterAndSortProjects", () => {
 			},
 		];
 
-		const result = filterAndSortProjects(projects);
+		const result = filterAndSortPublished(projects);
 		expect(result.map((project) => project.id)).toEqual(["newer", "older"]);
 	});
 
@@ -30,7 +30,7 @@ describe("filterAndSortProjects", () => {
 			},
 		];
 
-		const result = filterAndSortProjects(projects);
+		const result = filterAndSortPublished(projects);
 		expect(result).toEqual([]);
 	});
 });
