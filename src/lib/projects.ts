@@ -5,7 +5,7 @@ export interface ProjectLike {
 	};
 }
 
-export function filterAndSortProjects<T extends ProjectLike>(
+export function filterAndSortPublished<T extends ProjectLike>(
 	projects: T[],
 ): T[] {
 	return projects

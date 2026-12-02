@@ -1,137 +1,89 @@
 ---
-import ContentWrapper from "@/components/ContentWrapper.astro";
-import PostList from "@/components/PostList.astro";
-import Layout from "@/layouts/Layout.astro";
-import { cn } from "@/lib/utils";
-import { getNonDraftPosts } from "@/lib/posts";
 import { getCollection } from "astro:content";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import ContentWrapper from "@/components/ContentWrapper.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import PostList from "@/components/PostList.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in template
+import Layout from "@/layouts/Layout.astro";
+import { getNotes } from "@/lib/notes";
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const recentPosts = await getNonDraftPosts({ limit: 5 });
+const notes = (await getNotes()).slice(0, 8);
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const workPosts = await getCollection("work", (post) => !post.data.draft);
+const work = (await getCollection("work", (post) => !post.data.draft))
+	.sort(
+		(a, b) =>
+			Number(b.data.current) - Number(a.data.current) ||
+			b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+	)
+	.slice(0, 4);
 
 // biome-ignore lint/correctness/noUnusedVariables: used in template
-const WORK_EXPERIENCE = workPosts
-	.sort((a, b) => {
-		if (a.data.current && !b.data.current) return -1;
-		if (!a.data.current && b.data.current) return 1;
-		return b.data.pubDate.getTime() - a.data.pubDate.getTime();
-	})
-	.slice(0, 3)
-	.map((post) => ({
-		company: post.data.title,
-		description: post.data.description,
-		current: post.data.current,
-		url: `/work/${post.id}`,
-		coverImage: post.data.coverImage,
-	}));
+const years = (start?: Date, end?: Date, current?: boolean) => {
+	if (!start) return "";
+	const to = current ? "now" : end?.getFullYear();
+	return !to || to === start.getFullYear()
+		? `${start.getFullYear()}`
+		: `${start.getFullYear()}–${to}`;
+};
 ---
 
 <Layout title="Vinicius Cainelli - Lead Software Engineer">
   <ContentWrapper>
     <main class="my-20">
-      <section>
-        <div class="">
-            <div data-testid="vinicius-cainelli" class="flex items-center mb-8 gap-4">
-                <div class="rounded-full border w-16 h-16 overflow-hidden">
-                    <a title="" href="/me">
-                        <img
-                            src="/assets/images/vinicius-cainelli-doodle.png"
-                            width="64" height="64"
-                            class="rounded-full" alt="Vinicius Cainelli avatar">
-                    </a>
-                </div>
-                <h1 class="m-0! p-0 leading-none">Vinicius Cainelli</h1>
-            </div>
+      <section class="mb-20">
+        <a href="/me" class="block w-16 h-16 mb-8 rounded-full border overflow-hidden">
+          <img src="/assets/images/vinicius-cainelli-doodle.png" width="64" height="64" alt="Vinicius Cainelli avatar">
+        </a>
+        <h1 data-testid="vinicius-cainelli">Vinicius Cainelli</h1>
+        <p class="text-lg leading-8 text-balance">
+          I build customer-facing products and help engineering teams scale alongside them.
+          Based in the Netherlands, currently on the IKEA Family experience at <a href="/work/ikea">IKEA</a>.
+          This site is where I keep <a href="/notes">notes</a> on what I'm learning, building, and thinking about.
+        </p>
+      </section>
 
-            <p class="leading-relaxed">
-                I build customer-facing digital products and help engineering teams scale alongside them. I combine hands-on full-stack engineering with technical leadership, partnering closely with product managers, designers, and engineers to turn business goals into reliable, maintainable software.<br>
-                Based in the Netherlands, I currently work on the IKEA Family experience at <a class="" href="./work/ikea">IKEA</a>.
-            </p>
+      {notes.length > 0 && (
+        <section class="mb-20">
+          <div class="flex justify-between items-baseline mb-2">
+            <h2>Notes</h2>
+            <a class="meta hover:underline underline-offset-4" href="/notes">all notes →</a>
+          </div>
+          <PostList posts={notes} />
+        </section>
+      )}
+
+      <section class="mb-20">
+        <div class="flex justify-between items-baseline mb-2">
+          <h2>Work</h2>
+          <a class="meta hover:underline underline-offset-4" href="/work">full history →</a>
         </div>
-      </section>
-
-      <section class="my-12">
-          <div>
-              <div class="flex justify-between border-b py-2 mb-6 items-center">
-                  <div><h2 class="text-2xl">Work</h2></div>
-                  <div>
-                      <a class="text-sm font-semibold" href="/work">view all</a>
-                  </div>
-              </div>
-          <div class="my-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {WORK_EXPERIENCE.map((work) => (
-              <a href={work.url} class={cn(
-                "block rounded-md border overflow-hidden",
-                "transition-all duration-400 ease-in-out",
-                "group",
-                "hover:shadow-xl",
-                work.current ? 'sm:col-span-2 accent-border' : '',
-              )}>
-                  <!-- {work.coverImage && (
-                      <div class="w-full h-48 overflow-hidden border-b">
-                          <img
-                              src={`/assets/images/work/${work.coverImage}`}
-                              alt={`${work.company} cover`}
-                              class="w-full h-full object-cover object-top transition-transform duration-400 group-hover:scale-105"
-                          />
-                      </div>
-                  )} -->
-                  <div class="p-4">
-                      <h3 class="font-semibold mb-1">{work.company}</h3>
-                      <p class="text-sm text-muted">{work.description}</p>
-                  </div>
+        <ul class="divide-y">
+          {work.map((job) => (
+            <li>
+              <a class="group flex items-baseline gap-4 py-3" href={`/work/${job.id}`}>
+                <span class="flex-1">
+                  <span class="group-hover:underline underline-offset-4 decoration-1">{job.data.title}</span>
+                  {job.data.role && <span class="text-muted"> · {job.data.role}</span>}
+                </span>
+                <span class="meta tabular-nums">{years(job.data.periodStart, job.data.periodEnd, job.data.current)}</span>
               </a>
-              ))}
-          </div>
-          </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {recentPosts && recentPosts.length > 0 && (<section class="my-12">
-          <div>
-              <div class="flex justify-between border-b py-2 mb-6 items-center">
-                  <div><h2 class="text-2xl">Recent Writing</h2></div>
-                  <div>
-                      <a class="text-sm font-semibold" href="/me/writing">view all</a>
-                  </div>
-              </div>
-              <PostList posts={recentPosts} />
-          </div>
-      </section>)}
-
-      <section class="my-12">
-          <div>
-              <div class="flex justify-between border-b py-2 mb-6 items-center">
-                  <div><h2 class="text-2xl">More from me</h2></div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <a href="/me/concerts" class="block p-4 rounded-md border hover:shadow-lg transition-all duration-300">
-                      <h3 class="font-semibold mb-1">Concerts</h3>
-                      <p class="text-sm text-muted">Shows I've been to and artists I still want to see.</p>
-                  </a>
-                  <a href="/me/til" class="block p-4 rounded-md border hover:shadow-lg transition-all duration-300">
-                      <h3 class="font-semibold mb-1">TIL</h3>
-                      <p class="text-sm text-muted">Small things I learned recently, usually practical.</p>
-                  </a>
-                  <a href="/uses" class="block p-4 rounded-md border hover:shadow-lg transition-all duration-300">
-                      <h3 class="font-semibold mb-1">Uses</h3>
-                      <p class="text-sm text-muted">The tools and setup I use for work and projects.</p>
-                  </a>
-              </div>
-          </div>
+      <section>
+        <h2 class="mb-4">Elsewhere</h2>
+        <p>
+          Outside work I play in <a href="https://www.instagram.com/huzzband/" target="_blank" rel="noopener noreferrer">Huzzband</a>,
+          keep a log of the <a href="/me/concerts">concerts</a> I've been to, tinker on <a href="/me/projects">side projects</a>,
+          and write down the <a href="/uses">tools I use</a> and <a href="/me/links">sites I keep coming back to</a>.
+          Want to work together? <a href="/contact">Let's talk</a>.
+        </p>
       </section>
-
-      <section class="my-16 py-8 border-t">
-          <div class="text-center">
-              <p class="text-lg mb-4">Want to work together?</p>
-              <a href="/contact" class="inline-block px-6 py-3 rounded-md border-2 border-accent font-semibold hover:bg-accent hover:text-accent-text transition-all duration-300">
-                  Let's talk
-              </a>
-          </div>
-      </section>
-
     </main>
   </ContentWrapper>
 </Layout>

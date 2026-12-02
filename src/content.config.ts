@@ -51,53 +51,26 @@ const work = defineCollection({
 	schema: CollectionWorkSchema,
 });
 
-const CollectionWritingSchema = z.object({
+const CollectionNotesSchema = z.object({
 	...BaseContentFields,
-	draft: z.boolean().default(false),
+	draft: z.boolean().default(true),
+	// essay = long-form, note = evolving thought, til = short practical find
+	type: z.enum(["essay", "note", "til"]),
+	// Growth stage, Maggie Appleton-style; omit for TILs
+	stage: z.enum(["seedling", "budding", "evergreen"]).optional(),
 	tags: z.array(z.string()).optional(),
 	...AuthorContentFields,
 	...CoverContentFields,
 });
 
-export type CollectionWritingType = zod.infer<typeof CollectionWritingSchema>;
+export type CollectionNotesType = zod.infer<typeof CollectionNotesSchema>;
 
-const writing = defineCollection({
-	loader: glob({
-		pattern: "**/*.mdx",
-		base: path.join(__dirname, "content", "writing"),
-	}),
-	schema: CollectionWritingSchema,
-});
-
-const CollectionBuildingInPublicSchema = CollectionWritingSchema;
-
-const buildingInPublic = defineCollection({
-	loader: glob({
-		pattern: "**/*.mdx",
-		base: path.join(__dirname, "content", "building-in-public"),
-	}),
-	schema: CollectionBuildingInPublicSchema,
-});
-
-const CollectionTilSchema = z.object({
-	...BaseContentFields,
-	draft: z.boolean().default(true),
-	author: z.string().optional(),
-	tags: z.array(z.string()).optional(),
-	category: z
-		.enum(["javascript", "typescript", "css", "react", "astro", "git", "other"])
-		.optional(),
-	snippet: z.boolean().default(false),
-});
-
-export type CollectionTilType = zod.infer<typeof CollectionTilSchema>;
-
-const til = defineCollection({
+const notes = defineCollection({
 	loader: glob({
 		pattern: "**/*.{md,mdx}",
-		base: path.join(__dirname, "content", "til"),
+		base: path.join(__dirname, "content", "notes"),
 	}),
-	schema: CollectionTilSchema,
+	schema: CollectionNotesSchema,
 });
 
 // uses collection - similar to writing/til
@@ -128,10 +101,8 @@ const projects = defineCollection({
 });
 
 export const collections = {
-	til,
+	notes,
 	uses,
 	work,
-	writing,
-	buildingInPublic,
 	projects,
 };

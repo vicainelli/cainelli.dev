@@ -6,6 +6,14 @@ import { defineConfig, envField } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
 	adapter: cloudflare(),
+	redirects: {
+		"/me/til": "/notes",
+		"/me/til/[id]": "/notes/[id]",
+		"/me/writing": "/notes",
+		"/me/writing/[id]": "/notes/[id]",
+		"/me/building-in-public": "/notes",
+		"/me/building-in-public/[id]": "/notes/[id]",
+	},
 	env: {
 		schema: {
 			SPOTIFY_CLIENT_ID: envField.string({

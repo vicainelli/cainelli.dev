@@ -3,6 +3,7 @@
 @import "tailwindcss";
 
 @theme {
+    --font-sans: "IBM Plex Sans", system-ui, sans-serif;
     --font-mono: "IBM Plex Mono", "Courier New", Courier, monospace;
 
     /* Brand colors */
@@ -143,6 +144,21 @@ small {
 
 .concert-wishlist-dot {
     background-color: var(--concert-wishlist);
+}
+
+/* Mono carries identity (headings, nav, metadata, code); sans carries reading. */
+h1,
+h2,
+h3,
+footer,
+nav,
+.meta {
+    font-family: var(--font-mono);
+}
+
+.meta {
+    @apply text-xs;
+    color: var(--app-muted);
 }
 
 h1 {
