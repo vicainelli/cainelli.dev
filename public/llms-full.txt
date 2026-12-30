@@ -1,0 +1,47 @@
+# Vinicius Cainelli — Full Site Context
+
+## Profile
+
+Vinicius Cainelli is a Lead Software Engineer based in the Netherlands. He builds customer-facing digital products and helps engineering teams scale alongside them. His work combines hands-on full-stack engineering with technical leadership, partnering with product managers, designers, and engineers to turn business goals into reliable, maintainable software. He currently works on the IKEA Family experience at IKEA.
+
+- [Resume (full, Markdown)](https://github.com/vicainelli/resume/blob/main/resume-full.md)
+- [Contact](/contact)
+- [About and personal interests](/me)
+
+## Work experience
+
+- [IKEA](/work/ikea) — Senior Software Engineer, Amsterdam (current). Building the IKEA Family rewards experience across 30+ markets. Focus areas include shared frontend patterns, safer defaults, CI/CD on Google Cloud Platform managed with Terraform, and testing with Jest, React Testing Library, and Playwright. A CI/CD rebuild reduced build and test time by about 60%.
+- [Just Eat Takeaway](/work/justeat-takeaway) — Software Developer. Helped build and govern a Vue design system used by 10+ squads, including API conventions, versioning, migration guides, and CI checks.
+- [Vivo](/work/vivo-telefonica) — Senior Frontend Developer. Refactored a self-service app to Vue and Jest with reusable components and automated testing, helping reduce support demand.
+- [Wunderman Brasil](/work/wunderman-brasil) — Tech Lead. Led architecture and incremental migration strategies for client platforms.
+- [Mandaê](/work/mandae) — Senior Frontend Developer. Built an AngularJS shipment management platform for logistics operations.
+- [PayU América Latina](/work/payu) — Frontend Engineer. Improved checkout UX and performance through A/B testing, contributing to a 30% conversion increase.
+- [Agência Creative House](/work/creative-house) — Webmaster. Built websites, internal systems, marketing platforms, and custom CMSs.
+- [Câmara Municipal de São Paulo](/work/camara-municipal-sp) — Web Developer Intern. Began his software engineering career building websites and digital tools with PHP, MySQL, JavaScript, and jQuery.
+
+## Projects
+
+- [rungs](/me/projects/rungs) — Plugin marketplace for Claude Code, Codex, and opencode, with agents selected according to task complexity.
+- [Markdown2Jira](/me/projects/markdown2jira) — Converts Markdown to Jira-compatible formatting. [Project site](https://markdown2jira.cainelli.dev/) · [GitHub](https://github.com/vicainelli/markdown2jira).
+- [All projects](/me/projects)
+
+## Writing and notes
+
+- [Writing](/me/writing) — Articles and essays about software, work, and building products.
+- [Building in public](/me/building-in-public) — Project notes, experiments, and lessons.
+- [Today I Learned](/me/til) — Short, practical things learned recently.
+
+## Personal
+
+- [Uses](/uses) — Tools and work setup.
+- [Concerts](/me/concerts) — Concerts attended and artists to see.
+- [Links](/me/links) — Social and other links.
+
+## Site map
+
+- [Home](/)
+- [Work](/work)
+- [Projects](/me/projects)
+- [Writing](/me/writing)
+- [About](/me)
+- [Contact](/contact)

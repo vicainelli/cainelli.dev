@@ -1,0 +1,25 @@
+# Vinicius Cainelli
+
+> Personal website of Vinicius Cainelli, a Lead Software Engineer based in the Netherlands. He builds customer-facing digital products and helps engineering teams scale through hands-on full-stack engineering and technical leadership. He currently works on the IKEA Family experience at IKEA.
+
+## About
+- [About me](/me): Personal notes, music, and other interests.
+- [Resume](https://github.com/vicainelli/resume/blob/main/resume-full.md): Full resume in Markdown.
+- [Contact](/contact): Ways to get in touch.
+
+## Work
+- [Work experience](/work): Career history and selected work.
+- [IKEA](/work/ikea): Current role building the IKEA Family rewards experience across markets, with faster delivery pipelines and stronger testing.
+- [Just Eat Takeaway](/work/justeat-takeaway): Vue design system adopted by 10+ squads.
+- [Vivo](/work/vivo-telefonica): Self-service app rebuilt with Vue and automated testing.
+
+## Projects and writing
+- [Projects](/me/projects): Personal software projects.
+- [Writing](/me/writing): Articles and essays.
+- [Building in public](/me/building-in-public): Notes on projects and the building process.
+- [Today I Learned](/me/til): Short practical notes.
+
+## Other
+- [Uses](/uses): Tools and setup.
+- [Concerts](/me/concerts): Concerts attended and artists to see.
+- [Full content for LLMs](/llms-full.txt): Expanded profile and site content.
